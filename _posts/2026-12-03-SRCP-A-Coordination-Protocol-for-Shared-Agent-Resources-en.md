@@ -32,7 +32,7 @@ What it tries to do, in one sentence: make the sequence of declare, lease, read 
 
 The system has six layers, but there is really only one design decision: **concurrency semantics are implemented in a single place**.
 
-![The six layers of SRCP](/img/posts/2026-12-03-agent-file-consistency/srcp-architecture.svg)
+![The six layers of SRCP](/img/posts/2026-12-03-agent-file-consistency/srcp-architecture-en.svg)
 
 Versions, leases and conflict decisions all live in the L2 coordinator. The three L1 backends are just atomic containers doing `load → modify → save`, about forty lines of code each. **L2 is the only place that understands who read first, who wrote first, how versions compare and when something counts as a conflict**; no other layer touches that.
 
@@ -48,7 +48,7 @@ Fencing was covered in the last post: hand out monotonically increasing tickets,
 
 My first idea was to generate each new token from the largest token accepted so far. That does not work at all — **two concurrent lease requests can read the same maximum and receive identical tokens, at which point fencing stops doing anything**.
 
-![Comparing the two counters](/img/posts/2026-12-03-agent-file-consistency/fencing-two-counters.svg)
+![Comparing the two counters](/img/posts/2026-12-03-agent-file-consistency/fencing-two-counters-en.svg)
 
 So there are two numbers. `token_counter` increments on every lease grant and only goes up. `high_water` is the largest token the resource has accepted, and **it advances only on a successful commit**. On write, the check is `token > high_water`; if it passes, the write commits and `high_water = token`.
 
@@ -62,7 +62,7 @@ The validation order for a write request is fixed:
 ACL → schema → lease existence/ownership/expiry → fence → policy permission → CAS → commit
 ```
 
-![The validation order of a write request](/img/posts/2026-12-03-agent-file-consistency/write-validation-order.svg)
+![The validation order of a write request](/img/posts/2026-12-03-agent-file-consistency/write-validation-order-en.svg)
 
 **Fence comes before CAS**, so under contention an old writer usually gets `FENCE_REJECTED` rather than `CONFLICT`. The reason for putting fence first is to stop stale writers as early as possible, before they enter the more expensive conflict handling. On the client side I treat every result other than `COMMITTED` the same way: take a fresh lease, reread, retry. I don't distinguish between a fence rejection and a CAS conflict, because making that distinction is easy to get wrong.
 

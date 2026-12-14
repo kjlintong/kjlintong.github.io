@@ -41,7 +41,7 @@ One kind has nothing to do with concurrency. I hit it while writing a script: th
 
 The second kind is a **lost update**. The case I ran into is the textbook one: two readers see the same version, each writes back its own change, and the later one erases the earlier one. It is completely silent. What you end up with is a valid, complete file that is simply missing half its content. No exception, no log entry. You may not even know anything was lost. The root cause is that the **read-modify-write** sequence is not protected as a single unit.
 
-![Two writes based on the same version](/img/posts/2026-12-03-agent-file-consistency/lost-update.svg)
+![Two writes based on the same version](/img/posts/2026-12-03-agent-file-consistency/lost-update-en.svg)
 
 Another kind is a **stale writer**, also called a zombie writer. A acquires a **lease** and then stalls — perhaps a long inference, perhaps a suspended process. The system waits long enough and grants the permission to B. B finishes writing. A wakes up, still holding an expired lease, and writes anyway. It believes it still holds the lock; the lock service already considers the lock gone. This is the classic problem fencing addresses in distributed systems, and agents that can pause for a long time are especially likely to hit it.
 
@@ -53,7 +53,7 @@ These four kinds of problem need different solutions. Below is how far the exist
 
 Agent tooling and research have been working on these problems for the last couple of years, with different approaches and different coverage. Here is an overview by where they intervene in the write path, then a closer look at each.
 
-![Where six approaches intervene in the write path](/img/posts/2026-12-03-agent-file-consistency/intervention-points.svg)
+![Where six approaches intervene in the write path](/img/posts/2026-12-03-agent-file-consistency/intervention-points-en.svg)
 
 | Approach | Representative implementations | Core mechanism | Solves | Doesn't solve |
 |---|---|---|---|---|

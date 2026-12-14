@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect width="760" height="470" fill="#ffffff"/>
+  <text x="380" y="34" text-anchor="middle" font-size="18" font-weight="600" fill="#1a1a1a">The Six Layers of SRCP</text>
+
+  <!-- L6 -->
+  <rect x="60" y="56" width="540" height="52" rx="6" fill="#f3f0ff" stroke="#6741d9"/>
+  <rect x="60" y="56" width="56" height="52" rx="6" fill="#6741d9"/>
+  <text x="88" y="88" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">L6</text>
+  <text x="132" y="78" font-size="15" font-weight="600" fill="#3b2c8a">Disk authority</text>
+  <text x="132" y="98" font-size="12" fill="#6741d9">The real file is authoritative; detect and adopt out-of-band writes</text>
+
+  <!-- L5 -->
+  <rect x="60" y="118" width="540" height="52" rx="6" fill="#e6fcf5" stroke="#087f5b"/>
+  <rect x="60" y="118" width="56" height="52" rx="6" fill="#087f5b"/>
+  <text x="88" y="150" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">L5</text>
+  <text x="132" y="140" font-size="15" font-weight="600" fill="#0b5c46">Capability layer</text>
+  <text x="132" y="160" font-size="12" fill="#087f5b">memory / claim / file_edit — capabilities agents want to use</text>
+
+  <!-- L4 -->
+  <rect x="60" y="180" width="540" height="52" rx="6" fill="#e8f0fe" stroke="#1a56bd"/>
+  <rect x="60" y="180" width="56" height="52" rx="6" fill="#1a56bd"/>
+  <text x="88" y="212" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">L4</text>
+  <text x="132" y="202" font-size="15" font-weight="600" fill="#123f8f">Transport bindings</text>
+  <text x="132" y="222" font-size="12" fill="#1a56bd">Protocol MCP / capability MCP / CLI / A2A</text>
+
+  <!-- L3 -->
+  <rect x="60" y="242" width="540" height="52" rx="6" fill="#f8f9fa" stroke="#adb5bd"/>
+  <rect x="60" y="242" width="56" height="52" rx="6" fill="#868e96"/>
+  <text x="88" y="274" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">L3</text>
+  <text x="132" y="264" font-size="15" font-weight="600" fill="#343a40">Protocol contract</text>
+  <text x="132" y="284" font-size="12" fill="#495057">SPEC.md + 8 JSON Schemas + error codes</text>
+
+  <!-- L2 highlighted -->
+  <rect x="60" y="304" width="540" height="52" rx="6" fill="#fff4e6" stroke="#e8590c" stroke-width="2"/>
+  <rect x="60" y="304" width="56" height="52" rx="6" fill="#e8590c"/>
+  <text x="88" y="336" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">L2</text>
+  <text x="132" y="326" font-size="15" font-weight="600" fill="#a5300b">Coordination</text>
+  <text x="132" y="346" font-size="12" fill="#e8590c">ACL · lease+fencing · CAS+version vectors · conflict policy · audit · idempotency</text>
+
+  <!-- L1 -->
+  <rect x="60" y="366" width="540" height="52" rx="6" fill="#f8f9fa" stroke="#adb5bd"/>
+  <rect x="60" y="366" width="56" height="52" rx="6" fill="#868e96"/>
+  <text x="88" y="398" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">L1</text>
+  <text x="132" y="388" font-size="15" font-weight="600" fill="#343a40">Backends</text>
+  <text x="132" y="408" font-size="12" fill="#495057">Memory / SQLite(WAL) / Git(flock + atomic rename + commit)</text>
+
+  <!-- callout L2 -->
+  <path d="M600 330 L646 330" fill="none" stroke="#e8590c" stroke-width="1.5" marker-end="url(#arrowOrange)"/>
+  <text x="652" y="322" font-size="12" font-weight="600" fill="#e8590c">Concurrency</text>
+  <text x="652" y="340" font-size="12" font-weight="600" fill="#e8590c">lives only here</text>
+
+  <!-- callout L1 -->
+  <path d="M600 392 L646 392" fill="none" stroke="#868e96" stroke-width="1.5" marker-end="url(#arrowGray)"/>
+  <text x="652" y="384" font-size="12" fill="#495057">Only atomic</text>
+  <text x="652" y="402" font-size="12" fill="#495057">read/write</text>
+
+  <text x="380" y="444" text-anchor="middle" font-size="12" fill="#868e96">One set of 21 consistency scenarios × three backends, identical output</text>
+
+  <defs>
+    <marker id="arrowOrange" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#e8590c"/></marker>
+    <marker id="arrowGray" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#868e96"/></marker>
+  </defs>
+</svg>
