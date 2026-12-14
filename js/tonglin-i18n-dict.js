@@ -11,34 +11,52 @@ window.__i18nPush = function (o) { window.__i18nExtra.push(o); };
   'use strict';
   var D = window.I18N = window.I18N || { zh: {}, en: {} };
 
-  /* 分类/标签原名 → { zh, en } 显示名 */
-  var TAX = {
-    '技术':            { zh: '技术',        en: 'Tech' },
-    'Tech':            { zh: '技术',        en: 'Tech' },
-    '学习笔记':         { zh: '学习笔记',     en: 'Learning Notes' },
-    'Learning Notes':  { zh: '学习笔记',     en: 'Learning Notes' },
-    '文献阅读':         { zh: '文献阅读',     en: 'Literature Notes' },
-    'Literature Notes':{ zh: '文献阅读',     en: 'Literature Notes' },
-    '分布式系统':       { zh: '分布式系统',   en: 'Distributed Systems' },
-    'Distributed Systems': { zh: '分布式系统', en: 'Distributed Systems' },
-    '云计算':           { zh: '云计算',      en: 'Cloud Computing' },
-    'Cloud Computing': { zh: '云计算',      en: 'Cloud Computing' },
-    '数学':            { zh: '数学',        en: 'Math' },
-    'Math':            { zh: '数学',        en: 'Math' },
-    '最优化':           { zh: '最优化',      en: 'Optimization' },
-    'Optimization':    { zh: '最优化',      en: 'Optimization' },
-    '性能分析':         { zh: '性能分析',     en: 'Performance Analysis' },
-    'Performance Analysis': { zh: '性能分析', en: 'Performance Analysis' },
-    'LLM推理':         { zh: 'LLM推理',     en: 'LLM Inference' },
-    'LLM Inference':   { zh: 'LLM推理',     en: 'LLM Inference' },
-    '内存墙':           { zh: '内存墙',       en: 'Memory Wall' },
-    'Memory Wall':     { zh: '内存墙',       en: 'Memory Wall' },
-    '静态博客':         { zh: '静态博客',     en: 'Static Blog' },
-    'Static Blog':     { zh: '静态博客',     en: 'Static Blog' }
+  /* 分类/标签原名 → { zh, en } 显示名。
+     以中文原名为键登记中英对照，再自动生成两个方向的查表项：
+     同一概念无论数据里写的是中文还是英文原名，都能按当前语言显示正确文字。
+     专有名词（Readnest、CAS、MCP、GPU 等）无需登记，保持原名即可。 */
+  var PAIRS = {
+    '技术': 'Tech',
+    '项目': 'Project',
+    '学习笔记': 'Learning Notes',
+    '学习记录': 'Study Notes',
+    '文献阅读': 'Literature Notes',
+    '分布式系统': 'Distributed Systems',
+    '云计算': 'Cloud Computing',
+    '数学': 'Math',
+    '最优化': 'Optimization',
+    '性能分析': 'Performance Analysis',
+    'LLM推理': 'LLM Inference',
+    '内存墙': 'Memory Wall',
+    '静态博客': 'Static Blog',
+    '阅读记录': 'Reading Log',
+    '本地优先': 'Local-First',
+    '自研应用': 'Indie App',
+    '一致性': 'Consistency',
+    '一致性协议': 'Consistency Protocol',
+    '并发控制': 'Concurrency Control',
+    '文件锁': 'File Locking',
+    '租约': 'Lease',
+    '审计': 'Audit',
+    '开源': 'Open Source',
+    '交叉熵': 'Cross-Entropy',
+    '信息论': 'Information Theory',
+    '语言模型': 'Language Models',
+    '知识蒸馏': 'Knowledge Distillation',
+    '3D并行': '3D Parallelism',
+    '分布式训练': 'Distributed Training',
+    '剪枝': 'Pruning',
+    '量化': 'Quantization',
+    '显存优化': 'Memory Optimization',
+    '数据流水线': 'Data Pipeline',
+    '可靠性': 'Reliability',
+    '投机解码': 'Speculative Decoding',
+    '集群经济学': 'Fleet Economics'
   };
-  Object.keys(TAX).forEach(function (name) {
-    D.zh['cat-' + name] = TAX[name].zh;
-    D.en['cat-' + name] = TAX[name].en;
+  Object.keys(PAIRS).forEach(function (zh) {
+    var en = PAIRS[zh];
+    D.zh['cat-' + zh] = zh; D.en['cat-' + zh] = en;
+    D.zh['cat-' + en] = zh; D.en['cat-' + en] = en;
   });
 
   D.zh = Object.assign({

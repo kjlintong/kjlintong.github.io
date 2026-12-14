@@ -8,6 +8,7 @@ description: "我的读书记录原本散在微信读书、掌阅精选、京东
 date: 2026-10-10
 author: Ryan
 permalink: /blog/readnest-local-reading-log/
+lang_pair: /blog/readnest-local-reading-log-en/
 catalog: true
 categories:
   - 技术
