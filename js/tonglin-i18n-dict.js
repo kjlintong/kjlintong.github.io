@@ -51,7 +51,10 @@ window.__i18nPush = function (o) { window.__i18nExtra.push(o); };
     '数据流水线': 'Data Pipeline',
     '可靠性': 'Reliability',
     '投机解码': 'Speculative Decoding',
-    '集群经济学': 'Fleet Economics'
+    '集群经济学': 'Fleet Economics',
+    '社会': 'Society',
+    '职场': 'Workplace',
+    '组织权力': 'Organizational Power'
   };
   Object.keys(PAIRS).forEach(function (zh) {
     var en = PAIRS[zh];
