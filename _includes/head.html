@@ -15,6 +15,9 @@
             try { t = localStorage.getItem('pg-theme'); l = localStorage.getItem('pg-lang'); } catch (e) {}
             document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
             document.documentElement.setAttribute('data-lang', l === 'zh' ? 'zh' : 'en');
+            /* 中英镜像文章:标题与正文按文章自身语种显示,不受本地语言记忆影响 */
+            {% if page.lang == 'en' %}document.documentElement.setAttribute('data-lang', 'en');
+            {% elsif page.title_en %}document.documentElement.setAttribute('data-lang', 'zh');{% endif %}
         })();
         /* 页面级词条注册(共享词典 tonglin-i18n-dict.js 加载时统一合并) */
         window.__i18nExtra = window.__i18nExtra || [];

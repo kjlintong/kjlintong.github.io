@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "In Memory of Xu Yixin: After a Death, Who Gets to Define the Facts?"
-title_zh: "悼许艺馨：一起死亡之后，谁有权定义事实"
+title_zh: "悼许艺馨：死亡之后，谁有权定义事实"
 subtitle: "When someone dies, who gets to define what she actually lived through?"
 subtitle_zh: "一个人死了，谁有权定义她生前经历了什么？"
 description: "On Xu Yixin's death: the gap between mentorship on paper and in practice, unchecked power inside organizations, the excuse of 'personal reasons', a single rigid scoring system, and the boundaries of institutional control over public memory."
