@@ -1,0 +1,29 @@
+# Tong Lin (Ryan) — LLM Agent Engineer
+
+> Personal website and technical blog of Tong Lin (Ryan), an LLM Agent engineer based in Shenzhen, China. M.S. in Computer Science. Formal member of Datawhale, open-source contributor. Focused on local LLM deployment (Ollama), LLM agents, RAG applications, and knowledge graphs. Articles are published in Chinese and English pairs.
+
+## About
+
+- [Homepage](https://kjlintong.github.io/): Profile, skills, open-source projects (handy-ollama, graphrag-local-ollama, Readnest), and latest posts.
+- [Blog index](https://kjlintong.github.io/blog/): All articles.
+
+## Key articles
+
+- [Claude 被指悄悄删掉训练数据：这件事麻烦在哪](https://kjlintong.github.io/blog/agent-silent-editing/): Overcaution vs silent edits in LLM agents, and deterministic data-integrity checks before writes.
+- [傻瓜操作：GraphRAG、Ollama 本地部署及踩坑记录](https://kjlintong.github.io/blog/graphrag-ollama-local-deployment-guide/): Step-by-step guide to deploying Microsoft GraphRAG with local Ollama models, with pitfalls. English: [A Noob-Friendly Guide: Deploying GraphRAG with Local Ollama](https://kjlintong.github.io/blog/graphrag-ollama-local-deployment-guide-en/)
+- [Agent 写文件这件事，比我想的麻烦](https://kjlintong.github.io/blog/agent-file-consistency-landscape/): File consistency problems when multiple agents write shared files. English: [Agents Writing Files Is More Complicated Than I Thought](https://kjlintong.github.io/blog/agent-file-consistency-landscape-en/)
+- [SRCP：给 Agent 的共享文件加一层协议](https://kjlintong.github.io/blog/srcp-shared-resource-coordination/): A coordination protocol for shared agent resources. English: [SRCP: A Coordination Protocol for Shared Agent Resources](https://kjlintong.github.io/blog/srcp-shared-resource-coordination-en/)
+- [交叉熵：语言模型的损失函数，为什么只能是它](https://kjlintong.github.io/blog/cross-entropy-intelligence/): Why cross-entropy is the loss function of language models. English: [Cross-Entropy: The Loss Function of Language Models](https://kjlintong.github.io/blog/cross-entropy-intelligence-en/)
+- [KV-Cache 的显存账本：长上下文、并发与量化剪枝的取舍](https://kjlintong.github.io/blog/mlsysim-kv-cache/): KV-cache memory accounting, long context, concurrency, quantization and pruning trade-offs.
+- [GPU 为什么会挨饿：数据墙、投机解码与设计空间探索](https://kjlintong.github.io/blog/mlsysim-system-optimization/): Data walls, speculative decoding, and design-space exploration in LLM inference.
+- [Readnest：我的阅读记录，为什么要搬出 Notion](https://kjlintong.github.io/blog/readnest-local-reading-log/): Building Readnest, a local-first reading companion in Flutter with SQLite.
+
+## Projects
+
+- [handy-ollama](https://github.com/datawhalechina/handy-ollama): Ollama local-deployment tutorial for Chinese-speaking developers (Datawhale, 2k+ GitHub stars); Tong Lin contributed several chapters.
+- [graphrag-local-ollama](https://github.com/kjlintong/graphrag-local-ollama): Microsoft GraphRAG with local Ollama models, fully offline.
+- [Readnest](https://github.com/kjlintong/reading-tracker): Local-first Flutter reading companion; all data in on-device SQLite, no account, no cloud sync.
+
+## Optional
+
+- [Sitemap](https://kjlintong.github.io/sitemap.xml): Full list of pages.
