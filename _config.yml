@@ -84,7 +84,7 @@ kramdown:
 ga4_track_id: "G-QPRHJYBXNG"
 
 # Baidu Analytics
-ba_track_id: e6b49a6508a9d4bfe8b0a19c8b1141e4
+ba_track_id: 3b7593c3451c86566495f509d88f23d2
 
 # Google Analytics
 #ga_track_id: 'UA-90855596-1'            # Format: UA-xxxxxx-xx
